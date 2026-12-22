@@ -1,0 +1,33 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, footerPages, FUTURE } from "../data/content";
+---
+<footer class="site-footer" id="footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <p class="site-footer__name">RS-BUD, будівельна компанія</p>
+      <p><a href={contacts.phoneHref}>{contacts.phoneDisplay}</a></p>
+      <p><a href={contacts.emailHref}>{contacts.email}</a></p>
+      <p>{contacts.address}</p>
+      <p>{contacts.hours.map((h) => <span class="site-footer__hours">{h.days}: {h.time}</span>)}</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Розділи сайту">
+      <h2 class="site-footer__title">Розділи</h2>
+      <ul role="list" class="site-footer__links">
+        {footerPages.map((p) => <li><FutureLink note={FUTURE} class="site-footer__future">{p}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Відео об'єктів</h2>
+      <p><a href={contacts.youtube} target="_blank" rel="noopener" data-rec="M-R003">Канал RS-BUD на YouTube<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></p>
+      <h2 class="site-footer__title site-footer__title--lang">Мова</h2>
+      <p class="site-footer__lang">
+        <span aria-current="true">УКР</span>
+        <FutureLink note={FUTURE} class="site-footer__future" >РУС</FutureLink>
+      </p>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>© RS-BUD. Всі права застережені.</p>
+  </div>
+</footer>

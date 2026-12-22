@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/logo-rs-white.png";
+import { nav, contacts, FUTURE } from "../data/content";
+---
+<header class="site-header" id="header" data-rec="R-101">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="RS-BUD, будівельна компанія — на початок сторінки">
+      <Image src={logo} alt="" width={132} height={44} widths={[132, 264]} sizes="132px" loading="eager" format="webp" />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+      <ul class="site-nav__list" role="list">
+        {nav.map((item) => (
+          <li>
+            {item.href
+              ? <a class="site-nav__link" href={item.href}>{item.label}</a>
+              : <FutureLink note={FUTURE} class="site-nav__link site-nav__link--future">{item.label}</FutureLink>}
+          </li>
+        ))}
+      </ul>
+      <div class="site-nav__mobile-extra">
+        <a class="btn btn--call btn--wide" href={contacts.phoneHref}>
+          <span class="btn__label">Зателефонувати</span>
+          <span class="btn__num">{contacts.phoneDisplay}</span>
+        </a>
+        <a class="site-nav__mail" href={contacts.emailHref}>{contacts.email}</a>
+      </div>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+      <a class="btn btn--call btn--compact site-header__call" href={contacts.phoneHref} data-rec="R-102">
+        <svg class="site-header__call-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span class="site-header__call-text">Зателефонувати</span>
+      </a>
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="site-header__burger-lines" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>

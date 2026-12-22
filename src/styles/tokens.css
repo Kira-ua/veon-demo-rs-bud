@@ -1,0 +1,75 @@
+/* Hallmark · shape: Bonded Courses · genre: editorial · theme: custom · job: hire · idea: "Сторінка викладена, як стіна з блоків, рівними рядами з перевʼязкою швів за кошторисом; кожен ряд — один крок рішення, а дзвінок — червоний блок, на якому стоїть усе." · vibe: "порядок, договір, бетон, рівні ряди, червоний дзвінок"
+ * paper: #E4E1DA · accent: #C41E27 · display: Fira Sans Extra Condensed · body: Golos Text · hero: типографський екран на бетонному тлі, H1 трьома рядами з перевʼязкою, три умови блоками, червона кнопка дзвінка з номером і одне реальне фото будинку блоком · nav: slab · footer: colophon block · imagery: client photos · signature: стіна з десяти етапів будівництва, що росте рядами з перевʼязкою, і червоний блок з номером наприкінці
+ * axes: mid/display-condensed/chromatic-red · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, будівельна ніша легко стає шаблоном; замість іконок переваг і лічильників сторінку тримають власні умови клієнта (договір, кошторис, 30 років) і його ж перелік етапів, викладений стіною */
+/* Hallmark · waive 7b · --color-on-accent #FFFFFF used only as text on the red #C41E27 call blocks · white on RS red is fixed by concept.md design system at 5.9:1, a tinted white drops the phone number contrast */
+/* Hallmark · waive 39b · a.btn call buttons 66-70px tall carry two lines, label and phone number · concept.md asks for the RS call button with the number inside it so the phone is visible on the first screen */
+/* Hallmark · waive 49b · course-link blocks under the H1 and the dark branch card link wrap on narrow screens · the three conditions are tiles of the bonded course, their full contract wording comes from client facts C-001 to C-003 */
+/* Hallmark · waive 81 · div.placeholder in #projects with the caption Візуалізація проекту — на запит · the Eladio visualisation was not available and studio rule demo.md section 6 requires a neutral stand-in, never a library photo */
+/* Hallmark · dismissed 49 · the mobile menu call button in Header.astro is a .btn with white-space: nowrap on .btn, label and number sit on two lines by design */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+@font-face { font-family: "Fira Sans Extra Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/fira-sans-extra-condensed-cyrillic-800-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Fira Sans Extra Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/fira-sans-extra-condensed-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/golos-text-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* colour roles */
+  --color-bg: #E4E1DA;            /* бетонно-сірий фон, колір газоблоку */
+  --color-surface: #F4F2EE;       /* лицьова грань блоку */
+  --color-text: #1C1B1A;          /* графіт */
+  --color-muted: #5C5852;         /* приглушений текст, 5,4:1 на фоні */
+  --color-accent: #C41E27;        /* червоний RS: лише дзвінок і блок контактів */
+  --color-on-accent: #FFFFFF;
+  --color-seam: #C9C4BA;          /* шов 1 px, декор */
+  --color-inverse-bg: var(--color-text);
+  --color-inverse-text: var(--color-bg);
+  --color-accent-strong: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
+  --color-disabled-bg: var(--color-seam);
+  --color-disabled-text: var(--color-text);
+  --color-accent-ink: var(--color-on-accent);
+  --color-photo-wash: color-mix(in oklab, var(--color-surface) 70%, var(--color-seam));
+
+  /* type */
+  --font-display: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --text-h1: clamp(2.75rem, 1.2rem + 6.4vw, 6.5rem);
+  --text-fact: clamp(8rem, 4rem + 13vw, 15rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
+  --text-h3: 1.5rem;
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  --text-md: 1.0625rem;
+  --text-sm: 0.875rem;
+  --text-phone: clamp(2.75rem, 1rem + 7vw, 7rem);
+
+  /* space (4/8) */
+  --space-1: 0.5rem;   /* 8 */
+  --space-2: 1rem;     /* 16 */
+  --space-3: 1.5rem;   /* 24 */
+  --space-4: 2rem;     /* 32 */
+  --space-5: 3rem;     /* 48 */
+  --space-6: 4rem;     /* 64 */
+  --space-7: 6rem;     /* 96 */
+  --space-8: 8rem;     /* 128 */
+  --section-pad: clamp(4rem, 2.5rem + 5vw, 7.5rem);
+
+  /* grid */
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 0.5rem + 2.4vw, 2.5rem);
+  --gap: 1.5rem;
+  --bond: clamp(1rem, 4.2vw, 4.25rem);   /* зсув ряду на півмодуля */
+  --seam: 1px;
+
+  /* shape and motion */
+  --radius: 2px;
+  --control-h: 3.25rem;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 400ms;
+  --dur-fast: 200ms;
+  --header-h: 4.5rem;
+  --focus: var(--color-text);
+  --space: var(--gutter);
+}
+@media (max-width: 63.99rem) {
+  :root { --header-h: 3.75rem; }
+}

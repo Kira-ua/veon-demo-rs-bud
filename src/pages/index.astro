@@ -1,0 +1,335 @@
+---
+// Головна RS-BUD, концепція «Перев'язка» (design/concept.md). Лише ця сторінка; майбутні розділи — FutureLink.
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import CallButton from "../components/CallButton.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import {
+  contacts, FUTURE, heroTerms, stageWorks, materials, buildStages, prepSteps, projectNames, projectTypes,
+} from "../data/content";
+import "../styles/site.css";
+
+import photoHero from "../assets/photos/rs-bud-cf-057.jpg";
+import photoA from "../assets/photos/rs-bud-cf-056.jpg";
+import photoB from "../assets/photos/rs-bud-cf-059.jpg";
+import photoC from "../assets/photos/rs-bud-cf-058.jpg";
+import yt1 from "../assets/video/yt-1.jpg";
+import yt2 from "../assets/video/yt-2.jpg";
+import yt3 from "../assets/video/yt-3.jpg";
+
+const title = "Будівництво будинку під ключ у Львові та області — RS-BUD";
+const description = "Будуємо приватні будинки під ключ у Львові та області: проект і документи, кошторис з етапами, ціна не змінюється, гарантія 30 років. +38 (073) 307 00 30";
+
+const photos = [
+  { src: photoA, alt: "Цегляний двоповерховий будинок RS-BUD на етапі монтажу даху", cls: "works__photo--a" },
+  { src: photoB, alt: "Будинок з оштукатуреним світлим фасадом і коричневим дахом", cls: "works__photo--b" },
+  { src: photoC, alt: "Цегляна коробка триповерхового будинку серед сосон", cls: "works__photo--c" },
+];
+const videos = [
+  { src: yt2, alt: "Кадр з відео RS-BUD: двоповерховий будинок з газоблоку під дахом, вид згори" },
+  { src: yt1, alt: "Кадр з відео RS-BUD: білий двоповерховий будинок на ділянці з огорожею" },
+  { src: yt3, alt: "Кадр з відео RS-BUD: будинок з ландшафтом на схилі, вид з дрона" },
+];
+
+// Стіна етапів: розкладка блоків на 8 півмодулів (десктоп) і 4 півмодулі (телефон).
+// Ряди на десктопі йдуть знизу вгору, як кладка; на телефоні — згори вниз.
+const desk = [
+  [3, 1], [3, 3], [3, 5], [3, 7],
+  [2, 2], [2, 4], [2, 6],
+  [1, 1], [1, 3], [1, 5],
+];
+const deskSpan = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2];
+const mob = [
+  [1, 1], [1, 3], [2, 2], [3, 1], [3, 3], [4, 2], [5, 1], [5, 3], [6, 2], [7, 1],
+];
+const mobSpan = [2, 2, 2, 2, 2, 2, 2, 2, 2, 4];
+const halves: { d: number[] | null; m: number[] }[] = [
+  { d: [2, 1], m: [2, 1] }, { d: [2, 8], m: [2, 4] },
+  { d: null, m: [4, 1] }, { d: null, m: [4, 4] },
+  { d: null, m: [6, 1] }, { d: null, m: [6, 4] },
+];
+const course = (row: number) => 3 - row; // 0 = нижній ряд
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  name: "RS-BUD",
+  telephone: "+380733070030",
+  email: contacts.email,
+  address: { "@type": "PostalAddress", streetAddress: "пр. Чорновола, 59", addressLocality: "Львів", addressCountry: "UA" },
+  areaServed: "Львівська область",
+  openingHours: ["Mo-Fr 08:00-20:00", "Sa 08:00-15:00"],
+  sameAs: [contacts.youtube],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/fira-sans-extra-condensed-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#1C1B1A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <!-- 1. Hero -->
+  <Section id="hero" rec="R-104" class="hero">
+    <div class="container hero__grid">
+      <h1 class="hero__title"><span class="hero__row hero__row--1">Будівництво будинку</span> <span class="hero__row hero__row--2">під ключ у Львові</span> <span class="hero__row hero__row--3">та області</span></h1>
+      <p class="hero__lead">Від ескізу, КБ і дозволів до здачі об'єкта. Працюємо офіційно, за Договором і кошторисом з етапами.</p>
+      <ul class="hero__terms" role="list" aria-label="Умови роботи">
+        {heroTerms.map((t) => <li><a class="course-link" href="#terms">{t}</a></li>)}
+      </ul>
+      <div class="hero__actions">
+        <CallButton rec="R-102" class="btn--hero" />
+        <a class="text-link hero__secondary" href="#process">Як ми працюємо</a>
+      </div>
+      <figure class="hero__photo">
+        <Picture src={photoHero} formats={["avif", "webp"]} widths={[480, 720, 900]} sizes="(min-width: 64rem) 40vw, 100vw" alt="Будинок з червоної цегли з панорамними вікнами і дерев'яною терасою, збудований RS-BUD" loading="eager" fetchpriority="high" />
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 2. Services -->
+  <Section id="services" class="services section">
+    <div class="container">
+      <div class="head">
+        <h2>Що будуємо</h2>
+        <p class="head__line">Оберіть свою гілку: весь будинок, проект і документи або окремий етап робіт.</p>
+      </div>
+
+      <div class="services__courses">
+        <article class="block branch branch--main">
+          <h3>Будинок під ключ</h3>
+          <p>Генеральний підряд будівництва приватного будинку: від огорожі та фундаменту до здачі об'єкта. Технічний нагляд за будівництвом.</p>
+          <div class="branch__actions">
+            <FutureLink note={FUTURE} class="text-link">Будівництво під ключ</FutureLink>
+            <a class="text-link" href={contacts.phoneHref}>Обговорити — зателефонувати</a>
+          </div>
+        </article>
+        <article class="block branch branch--project">
+          <h3>Проект і документи</h3>
+          <p>Готові та індивідуальні проекти, ескіз, геологія ґрунтів, КБ, кошторис, документи на дозвіл будівництва, узаконення.</p>
+          <div class="branch__actions">
+            <FutureLink note={FUTURE} class="text-link">Проектування</FutureLink>
+          </div>
+        </article>
+        <article class="block branch branch--stages">
+          <div class="branch__head">
+            <h3>Окремі етапи</h3>
+            <p>Беремо окремі будівельні роботи. Телефонуйте, порахуємо за кошторисом.</p>
+            <a class="text-link" href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+          </div>
+          <ul class="chips" role="list">
+            {stageWorks.map((w) => <li><FutureLink note={FUTURE} class="chip">{w}</FutureLink></li>)}
+          </ul>
+        </article>
+      </div>
+
+      <div class="materials">
+        <h3 class="materials__title">Будинки з матеріалу</h3>
+        <ul class="materials__row" role="list">
+          {materials.map((m) => <li><FutureLink note={FUTURE} class="half-block">{m}</FutureLink></li>)}
+        </ul>
+      </div>
+      <p class="services__also">
+        Також:
+        <FutureLink note={FUTURE} class="text-link">будматеріали з доставкою по Львову та області</FutureLink>
+        <span aria-hidden="true">/</span>
+        <FutureLink note={FUTURE} class="text-link">промислове будівництво</FutureLink>
+      </p>
+    </div>
+  </Section>
+
+  <!-- 3. Works -->
+  <Section id="works" class="works section">
+    <div class="container">
+      <div class="head head--split">
+        <h2>Будинки, які збудували наші бригади</h2>
+        <p class="head__line">Фото об'єктів і відео з дрона на каналі RS-BUD. На фото — водяний знак компанії.</p>
+      </div>
+      <div class="works__course works__course--photos">
+        {photos.map((p) => (
+          <figure class:list={["works__photo", p.cls]}>
+            <Picture src={p.src} formats={["avif", "webp"]} widths={[420, 640, 900]} sizes="(min-width: 64rem) 40vw, 100vw" alt={p.alt} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+      <div class="works__course works__course--video">
+        <div class="block works__claim">
+          <p class="works__claim-text">Щороку ведемо понад 30 нових об'єктів</p>
+          <p class="works__claim-note">Заява компанії зі сторінки «Про нас».</p>
+          <FutureLink note={FUTURE} class="text-link">Усі роботи</FutureLink>
+        </div>
+        {videos.map((v) => (
+          <a class="video" href={contacts.youtube} target="_blank" rel="noopener">
+            <span class="video__frame">
+              <Picture src={v.src} formats={["avif", "webp"]} widths={[400, 640]} sizes="(min-width: 64rem) 25vw, 100vw" alt={v.alt} loading="lazy" />
+              <span class="video__play" aria-hidden="true"></span>
+            </span>
+            <span class="video__caption">Відео на YouTube<span class="visually-hidden"> (канал RS-BUD, відкриється в новій вкладці)</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. Terms -->
+  <Section id="terms" class="terms section">
+    <div class="container terms__grid">
+      <h2 class="terms__title">Умови, які ми пишемо в договорі</h2>
+      <div class="terms__fact">
+        <p class="terms__number" aria-hidden="true">30</p>
+        <p class="terms__fact-label"><span class="visually-hidden">30 </span>років гарантії на зданий будинок</p>
+        <p class="terms__fact-text">Порушення чи відхилення від умов Договору будуть виправлені: компанія несе юридичну відповідальність.</p>
+      </div>
+      <div class="terms__rows">
+        <article class="terms__row">
+          <h3>Працюємо офіційно</h3>
+          <p>Є всі необхідні дозволи та ліцензії. На початку співпраці укладаємо Договір, готуємо проектну документацію, кошторис і отримуємо дозволи.</p>
+        </article>
+        <article class="terms__row">
+          <h3>Ціна не змінюється в процесі будівництва</h3>
+          <p>Перед початком робіт розробляємо детальний кошторис з етапами. За ним ведуться всі розрахунки до здачі об'єкта.</p>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. Process -->
+  <Section id="process" class="process section">
+    <div class="container">
+      <div class="process__top">
+        <h2>Як ми працюємо</h2>
+        <ol class="steps" role="list">
+          <li class="step"><a class="step__link" href={contacts.phoneHref}>Пишіть або телефонуйте</a></li>
+          <li class="step"><span>Знайомство, огляд ділянки, угода</span></li>
+          <li class="step"><span>Будівельні роботи за кошторисом</span></li>
+          <li class="step step--finish"><span>Через <strong class="step__big">3–8 міс.</strong> все готово</span></li>
+        </ol>
+      </div>
+
+      <div class="wall-wrap">
+        <div class="wall-side">
+          <div class="wall-head">
+            <h3 class="wall-title">Будівництво покроково</h3>
+            <p class="wall-note">Від огорожі до здачі об'єкта: десять етапів, ряд за рядом. Тримає все дзвінок.</p>
+          </div>
+          <details class="prep" data-prep open>
+            <summary class="prep__summary">Підготовка до будівництва</summary>
+            <div class="prep__body">
+              <p>Для початку будівництва потрібні земельна ділянка і проект під неї. Ви можете підібрати будь-які візуалізації з Інтернету — за їх зразком ми розробимо ескіз та КБ. Цього достатньо, щоб почати будувати.</p>
+              <ol class="prep__list">
+                {prepSteps.map((p) => <li>{p}</li>)}
+              </ol>
+            </div>
+          </details>
+        </div>
+        <div class="wall-stack">
+          <ol class="wall" role="list" data-wall>
+            {buildStages.map((s, i) => (
+              <li
+                class="brick"
+                style={`--dr:${desk[i][0]};--dc:${desk[i][1]};--ds:${deskSpan[i]};--mr:${mob[i][0]};--mc:${mob[i][1]};--ms:${mobSpan[i]};--i:${course(desk[i][0])};--mi:${mob[i][0] - 1}`}
+              >
+                <span class="brick__n">{i + 1}</span>
+                <span class="brick__t">{s}</span>
+              </li>
+            ))}
+            {halves.map((h) => (
+              <li
+                aria-hidden="true"
+                class:list={["brick brick--half", !h.d && "brick--mobile-only"]}
+                style={`${h.d ? `--dr:${h.d[0]};--dc:${h.d[1]};` : ""}--mr:${h.m[0]};--mc:${h.m[1]};--i:${h.d ? course(h.d[0]) : 1};--mi:${h.m[0] - 1}`}
+              ></li>
+            ))}
+          </ol>
+          <a class="keystone" href={contacts.phoneHref} data-rec="R-102">
+            <span class="keystone__label">Зателефонувати</span>
+            <span class="keystone__num">{contacts.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. Projects -->
+  <Section id="projects" class="projects section">
+    <div class="container">
+      <div class="head head--split">
+        <h2>Готові проекти</h2>
+        <p class="head__line">Візьміть проект за зразок — розробимо під вашу ділянку ескіз та проект.</p>
+      </div>
+      <div class="projects__grid">
+        <article class="block lead-project">
+          <div class="placeholder" role="img" aria-label="Візуалізація проекту Еладіо — на запит">
+            <span class="placeholder__word" aria-hidden="true">Еладіо</span>
+            <span class="placeholder__note">Візуалізація проекту — на запит</span>
+          </div>
+          <div class="lead-project__body">
+            <h3>Проект будинку Еладіо</h3>
+            <dl class="params">
+              <div><dt>Площа</dt><dd>197 м²</dd></div>
+              <div><dt>Кімнат</dt><dd>5</dd></div>
+              <div><dt>Санвузли</dt><dd>2</dd></div>
+            </dl>
+            <FutureLink note={FUTURE} class="text-link">Детальніше про проект</FutureLink>
+          </div>
+        </article>
+        <div class="projects__side">
+          <ul class="names" role="list" aria-label="Інші готові проекти">
+            {projectNames.map((n) => <li><FutureLink note={FUTURE} class="name-block">{n}</FutureLink></li>)}
+          </ul>
+          <div class="types">
+            <h3 class="types__title">Проекти за типом</h3>
+            <ul class="chips" role="list">
+              {projectTypes.map((t) => <li><FutureLink note={FUTURE} class="chip">{t}</FutureLink></li>)}
+            </ul>
+          </div>
+          <div class="projects__cta">
+            <a class="btn btn--outline" href={`${contacts.emailHref}?subject=${encodeURIComponent("Ескіз будинку")}`}>Надіслати ескіз</a>
+            <a class="text-link" href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. Contacts -->
+  <Section id="contacts" class="contacts">
+    <div class="container contacts__grid">
+      <div class="contacts__main">
+        <h2>Контакти</h2>
+        <a class="contacts__phone" href={contacts.phoneHref} aria-label={`Зателефонувати ${contacts.phoneDisplay}`}>{contacts.phoneDisplay}</a>
+        <dl class="contacts__list">
+          <div><dt>E-mail</dt><dd><a href={contacts.emailHref}>{contacts.email}</a></dd></div>
+          <div><dt>Офіс</dt><dd>{contacts.address}<br /><a href={contacts.mapHref} target="_blank" rel="noopener">Показати на мапі<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></dd></div>
+          <div><dt>Графік роботи</dt><dd>{contacts.hours.map((h) => <span class="contacts__hours">{h.days}: {h.time}</span>)}</dd></div>
+        </dl>
+      </div>
+      <form class="callback" aria-labelledby="callback-title" novalidate>
+        <h3 id="callback-title">Передзвонимо вам</h3>
+        <div class="field">
+          <label for="cb-phone">Телефон</label>
+          <input id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 0XX XXX XX XX" required aria-describedby="cb-hint" />
+        </div>
+        <div class="field">
+          <label for="cb-name">Ім'я <span class="field__opt">(необов'язково)</span></label>
+          <input id="cb-name" name="name" type="text" autocomplete="name" />
+        </div>
+        <button class="btn btn--disabled" type="button" disabled aria-describedby="cb-hint">Передзвоніть мені</button>
+        <p class="callback__hint" id="cb-hint">Онлайн-заявка з'явиться в повній версії сайту. Зараз найшвидше — зателефонувати: <a href={contacts.phoneHref}>{contacts.phoneDisplay}</a></p>
+      </form>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+
+  <div class="callbar" data-callbar data-rec="R-102">
+    <a class="btn btn--call callbar__call" href={contacts.phoneHref}>Зателефонувати</a>
+    <a class="btn btn--outline-light callbar__mail" href={contacts.emailHref}>Написати</a>
+  </div>
+  <script src="../scripts/site.ts"></script>
+</Base>

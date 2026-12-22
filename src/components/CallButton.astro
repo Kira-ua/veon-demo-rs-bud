@@ -1,0 +1,10 @@
+---
+// Основна дія сторінки: дзвінок на реальний номер клієнта.
+import { contacts } from "../data/content";
+interface Props { label?: string; number?: boolean; class?: string; rec?: string; tone?: "accent" | "inverse"; }
+const { label = "Зателефонувати", number = true, class: cls, rec, tone = "accent" } = Astro.props;
+---
+<a class:list={["btn", tone === "inverse" ? "btn--inverse" : "btn--call", cls]} href={contacts.phoneHref} data-rec={rec}>
+  <span class="btn__label">{label}</span>
+  {number && <span class="btn__num">{contacts.phoneDisplay}</span>}
+</a>
